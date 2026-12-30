@@ -1,4 +1,4 @@
-<!-- Managed from AloysJehwin/Jeffi_Stores (oss/templates); edits here are overwritten by the next export. -->
+<!-- Managed from AloysJehwin/Jeffi_Stores (infra/oss/templates); edits here are overwritten by the next export. -->
 <p align="center"><a href="https://github.com/Jeffi-ERP"><img src="https://raw.githubusercontent.com/Jeffi-ERP/.github/main/assets/jeffi-erp-logo.svg" width="64" alt="Jeffi ERP"></a></p>
 
 # mobile-service
@@ -24,18 +24,18 @@ npm run setup -- --creds offline       # clones every Jeffi ERP repo, then the d
 3. When both pass, a maintainer squash-merges it. The merge runs pre-build and build, then waits for a maintainer to approve the promotion.
 4. After approval the change is opened as a pull request on [AloysJehwin/Jeffi_Stores](https://github.com/AloysJehwin/Jeffi_Stores) and ships with a later release. While an earlier change from this repo is still open there, it joins that pull request as its own commit, author kept, and the review starts again. The export from that release brings it back here.
 
-`.github/`, `LICENSE`, `docs/CODE_STYLE.md` and the code map in `graphify-out/` (and `oss/` and `CLAUDE.md` in workspace) come from AloysJehwin/Jeffi_Stores, and Guard rejects pull requests that change them. Open an issue for those instead.
+`.github/`, `LICENSE`, `infra/docs/CODE_STYLE.md` and the code map in `graphify-out/` (and `oss/` and `CLAUDE.md` in workspace) come from AloysJehwin/Jeffi_Stores, and Guard rejects pull requests that change them. Open an issue for those instead.
 
 ## Checks
 
 | Stage | Check | Command (from the workspace root) |
 |---|---|---|
-| PR checks (after `ok-to-test`) | Conventions | `node scripts/check-conventions.mjs --repo mobile-service` |
-| PR checks (after `ok-to-test`) | Lint | `npx eslint --no-eslintrc -c .eslintrc.services.cjs --ext .ts mobile-service/src` |
+| PR checks (after `ok-to-test`) | Conventions | `node infra/scripts/check-conventions.mjs --repo mobile-service` |
+| PR checks (after `ok-to-test`) | Lint | `npx eslint --no-eslintrc -c infra/.eslintrc.services.cjs --ext .ts mobile-service/src` |
 | PR checks (after `ok-to-test`) | Type check | `npm --prefix mobile-service run typecheck` |
 | PR checks (after `ok-to-test`) | Unit tests | `npm --prefix mobile-service test -- --passWithNoTests` |
 | PR checks (after `ok-to-test`) | App type check | `npm --prefix mobile-service/client ci && npm --prefix mobile-service/client run typecheck` |
-| Pre-build (after merge) | Lint | `npx eslint --no-eslintrc -c .eslintrc.services.cjs --ext .ts mobile-service/src` |
+| Pre-build (after merge) | Lint | `npx eslint --no-eslintrc -c infra/.eslintrc.services.cjs --ext .ts mobile-service/src` |
 | Pre-build (after merge) | Type check | `npm --prefix mobile-service run typecheck` |
 | Pre-build (after merge) | App type check | `npm --prefix mobile-service/client ci && npm --prefix mobile-service/client run typecheck` |
 | Build (after merge) | Unit tests | `npm --prefix mobile-service test -- --passWithNoTests` |
